@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مترجم المحتوى البشري الشامل</title>
+    <style>
+        :root {
+            --bg-color: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --subtext-color: #64748b;
+            --border-color: #cbd5e1;
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --success-color: #10b981;
+            --success-hover: #059669;
+            --input-bg: #ffffff;
+        }
+
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --subtext-color: #94a3b8;
+            --border-color: #334155;
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --input-bg: #0f172a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .header {
+            width: 95%;
+            max-width: 1050px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .title-area h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .title-area p {
+            margin: 5px 0 0 0;
+            color: var(--subtext-color);
+            font-size: 14px;
+        }
+
+        .theme-btn {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .theme-btn:hover { border-color: var(--primary-color); }
+
+        .controls {
+            display: flex;
+            align-items: flex-end;
+            gap: 15px;
+            width: 95%;
+            max-width: 1050px;
+            margin-bottom: 20px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            flex-wrap: wrap;
+            box-sizing: border-box;
+        }
+
+        .control-group {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        select {
+            padding: 10px 12px;
+            font-size: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            outline: none;
+        }
+
+        select:focus { border-color: var(--primary-color); }
+
+        .swap-btn {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.2s;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .swap-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            width: 95%;
+            max-width: 1050px;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .box-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .tools-group {
+            display: flex;
+            gap: 5px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+
+        .icon-btn:hover { background-color: var(--bg-color); }
+        .icon-btn.recording { color: #ef4444; animation: pulse 1s infinite; }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        textarea {
+            width: 100%;
+            height: 220px;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            resize: none;
+            box-sizing: border-box;
+            line-height: 1.6;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+        }
+
+        textarea:focus { border-color: var(--primary-color); outline: none; }
+
+        .box-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 13px;
+            color: var(--subtext-color);
+        }
+
+        .clear-link {
+            color: #ef4444;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .clear-link:hover { text-decoration: underline; }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            width: 95%;
+            max-width: 1050px;
+        }
+
+        .action-btn {
+            padding: 12px 32px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+        }
+
+        .action-btn:hover { background-color: var(--primary-hover); }
+        .action-btn.copy-btn { background-color: var(--success-color); }
+        .action-btn.copy-btn:hover { background-color: var(--success-hover); }
+
+        .history-section {
+            width: 95%;
+            max-width: 1050px;
+            margin-top: 30px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .history-header h3 { margin: 0; font-size: 18px; }
+        
+        .clear-history {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .history-list {
+            max-height: 180px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .history-item {
+            padding: 10px;
+            background-color: var(--bg-color);
+            border-radius: 6px;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .history-item span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 80%;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 15px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--subtext-color);
+            width: 95%;
+            max-width: 1050px;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="title-area">
+            <h1>مترجم الأسلوب البشري الشامل</h1>
+            <p>منصة ذكية متكاملة: ترجمة فورية، صوتية، وكشف آلي</p>
+        </div>
+        <button class="theme-btn" id="themeBtn" onclick="toggleDarkMode()">🌙 الوضع الليلي</button>
+    </div>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="sourceLang">من لغة:</label>
+            <select id="sourceLang">
+                <option value="auto">✨ اكتشاف تلقائي للغة</option>
+            </select>
+        </div>
+
+        <button class="swap-btn" onclick="swapLanguages()" title="تبديل اللغات">⇄</button>
+
+        <div class="control-group">
+            <label for="targetLang">إلى لغة:</label>
+            <select id="targetLang"></select>
+        </div>
+
+        <div class="control-group">
+            <label for="toneStyle">أسلوب الصياغة:</label>
+            <select id="toneStyle">
+                <option value="normal">طبيعي وودود (عادي)</option>
+                <option value="formal">رسمي واحترافي (أعمال وإيميلات)</option>
+                <option value="marketing">تسويقي وجذاب (إعلانات)</option>
+                <option value="literary">أدبي وإبداعي (مقالات وقصص)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="box">
+            <div class="box-header-row">
+                <label for="sourceText">النص الأصلي:</label>
+                <div class="tools-group">
+                    <button class="icon-btn" id="micBtn" onclick="toggleSpeechRecognition()" title="التحدث بالميكروفون">🎙️</button>
+                    <button class="icon-btn" onclick="speakText('sourceText', 'sourceLang')" title="استماع">🔊</button>
+                </div>
+            </div>
+            <textarea id="sourceText" placeholder="اكتب أو انطق النص هنا... (تتم الترجمة فوراً)" oninput="handleTyping()"></textarea>
+            <div class="box-footer">
+                <span id="sourceCount">0 كلمة | 0 حرف</span>
+                <span class="clear-link" onclick="clearText()">مسح النص</span>
+            </div>
+        </div>
+        
+        <div class="box">
+            <div class="box-header-row">
+                <label for="targetText">النص المترجم:</label>
+                <button class="icon-btn" onclick="speakText('targetText', 'targetLang')" title="استماع للترجمة">🔊</button>
+            </div>
+            <textarea id="targetText" placeholder="ستظهر الترجمة الفورية هنا..." readonly></textarea>
+            <div class="box-footer">
+                <span id="targetCount">0 كلمة | 0 حرف</span>
+                <span id="styleBadge">الأسلوب: طبيعي</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button class="action-btn" id="translateBtn" onclick="translateText()">ترجم يدوياً</button>
+        <button class="action-btn copy-btn" onclick="copyResult()">نسخ الترجمة</button>
+    </div>
+
+    <div class="history-section">
+        <div class="history-header">
+            <h3>سجل الترجمات الأخيرة</h3>
+            <button class="clear-history" onclick="clearHistory()">مسح السجل</button>
+        </div>
+        <div class="history-list" id="historyList">
+            <div style="color: var(--subtext-color); font-size: 13px;">لا توجد ترجمات سابقة حتى الآن.</div>
+        </div>
+    </div>
+
+    <footer dir="ltr">
+        © 2026 Human Translator. All rights reserved. Developed by Ali Bishlly
+    </footer>
+
+    <script>
+        const languages = {
+            "ar": "العربية",
+            "en": "الإنجليزية (English)",
+            "fr": "الفرنسية (Français)",
+            "es": "الإسبانية (Español)",
+            "de": "الألمانية (Deutsch)",
+            "tr": "التركية (Türkçe)",
+            "it": "الإيطالية (Italiano)",
+            "ru": "الروسية (Русский)",
+            "zh": "الصينية (中文)",
+            "ja": "اليابانية (日本語)",
+            "ko": "الكورية (한국어)",
+            "hi": "الهندية (हिन्दी)",
+            "ur": "الأوردو (اردو)",
+            "fa": "الفارسية (فارسی)",
+            "pt": "البرتغالية (Português)",
+            "nl": "الهولندية (Nederlands)",
+            "pl": "البولندية (Polski)",
+            "sv": "السويدية (Svenska)",
+            "el": "اليونانية (Ελληνικά)",
+            "he": "العبرية (עברית)",
+            "id": "الإندونيسية (Bahasa Indonesia)",
+            "ms": "الملايوية (Bahasa Melayu)",
+            "vi": "الفيتنامية (Tiếng Việt)",
+            "th": "التايلاندية (ไทย)",
+            "uk": "الأوكرانية (Українська)",
+            "ro": "الرومانية (Română)",
+            "hu": "المجرية (Magyar)",
+            "cs": "التشيكية (Čeština)",
+            "da": "الدنماركية (Dansk)",
+            "fi": "الفنلندية (Suomi)",
+            "no": "النرويجية (Norsk)"
+        };
+
+        window.onload = function() {
+            const sourceSelect = document.getElementById("sourceLang");
+            const targetSelect = document.getElementById("targetLang");
+
+            for (let code in languages) {
+                sourceSelect.add(new Option(languages[code], code));
+                targetSelect.add(new Option(languages[code], code));
+            }
+
+            sourceSelect.value = "auto";
+            targetSelect.value = "en";
+
+            loadHistory();
+        };
+
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark-mode");
+            const btn = document.getElementById("themeBtn");
+            btn.innerText = document.body.classList.contains("dark-mode") ? "☀️ الوضع النهاري" : "🌙 الوضع الليلي";
+        }
+
+        function swapLanguages() {
+            const sourceSelect = document.getElementById("sourceLang");
+            const targetSelect = document.getElementById("targetLang");
+            if (sourceSelect.value === "auto") {
+                alert("لا يمكن التبديل عندما يكون النص الأصلي على وضع 'اكتشاف تلقائي'.");
+                return;
+            }
+
+            const temp = sourceSelect.value;
+            sourceSelect.value = targetSelect.value;
+            targetSelect.value = temp;
+
+            const sText = document.getElementById("sourceText");
+            const tText = document.getElementById("targetText");
+            if (tText.value.trim() !== "") {
+                sText.value = tText.value;
+                tText.value = "";
+                updateCounts();
+            }
+        }
+
+        function updateCounts() {
+            const sVal = document.getElementById("sourceText").value;
+            const tVal = document.getElementById("targetText").value;
+            const sWords = sVal.trim() === "" ? 0 : sVal.trim().split(/\s+/).length;
+            const tWords = tVal.trim() === "" ? 0 : tVal.trim().split(/\s+/).length;
+
+            document.getElementById("sourceCount").innerText = `${sWords} كلمة | ${sVal.length} حرف`;
+            document.getElementById("targetCount").innerText = `${tWords} كلمة | ${tVal.length} حرف`;
+        }
+
+        function clearText() {
+            document.getElementById("sourceText").value = "";
+            document.getElementById("targetText").value = "";
+            updateCounts();
+        }
+
+        let typingTimer;
+        function handleTyping() {
+            updateCounts();
+            clearTimeout(typingTimer);
+            const text = document.getElementById("sourceText").value;
+            if (text.trim() === "") {
+                document.getElementById("targetText").value = "";
+                return;
+            }
+            typingTimer = setTimeout(() => {
+                translateText();
+            }, 500);
+        }
+
+        let recognition;
+        function toggleSpeechRecognition() {
+            const micBtn = document.getElementById("micBtn");
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                alert("متصفحك لا يدعم الإدخال الصوتي.");
+                return;
+            }
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!recognition) {
+                recognition = new SpeechRecognition();
+                recognition.lang = 'ar-SA';
+                recognition.continuous = false;
+                recognition.interimResults = false;
+
+                recognition.onstart = () => micBtn.classList.add("recording");
+                recognition.onend = () => micBtn.classList.remove("recording");
+
+                recognition.onresult = (event) => {
+                    const speechToText = event.results[0][0].transcript;
+                    document.getElementById("sourceText").value = speechToText;
+                    handleTyping();
+                };
+            }
+
+            try {
+                recognition.start();
+            } catch (e) {
+                recognition.stop();
+            }
+        }
+
+        function speakText(textAreaId, langSelectId) {
+            const text = document.getElementById(textAreaId).value;
+            let lang = document.getElementById(langSelectId).value;
+            if (lang === "auto") lang = "en";
+
+            if (!text.trim()) {
+                alert("لا يوجد نص لقراءته!");
+                return;
+            }
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = lang;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        async function translateText() {
+            const text = document.getElementById("sourceText").value;
+            const sourceLang = document.getElementById("sourceLang").value;
+            const targetLang = document.getElementById("targetLang").value;
+            const toneStyle = document.getElementById("toneStyle").value;
+            const outputBox = document.getElementById("targetText");
+
+            if (text.trim() === "") return;
+
+            if (sourceLang === targetLang && sourceLang !== "auto") {
+                outputBox.value = "يرجى اختيار لغتين مختلفتين للترجمة!";
+                return;
+            }
+
+            outputBox.value = "جاري المعالجة...";
+
+            try {
+                const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`;
+                const response = await fetch(url);
+                const data = await response.json();
+
+                let translatedText = "";
+                if (data && data[0]) {
+                    data[0].forEach(item => {
+                        if (item[0]) translatedText += item[0];
+                    });
+
+                    if (toneStyle === "formal" && targetLang === "ar") {
+                        translatedText = "بناءً على طلبكم الكريم: " + translatedText;
+                    } else if (toneStyle === "marketing") {
+                        translatedText = "🔥 " + translatedText + " - اكتشفه الآن!";
+                    } else if (toneStyle === "literary") {
+                        translatedText = "« " + translatedText + " »";
+                    }
+
+                    outputBox.value = translatedText;
+                    updateCounts();
+                    saveToHistory(text, translatedText);
+                } else {
+                    outputBox.value = "حدث خطأ أثناء الترجمة.";
+                }
+            } catch (error) {
+                outputBox.value = "تعذر الاتصال بالخادم.";
+            }
+        }
+
+        function saveToHistory(src, tgt) {
+            let history = JSON.parse(localStorage.getItem("translation_history")) || [];
+            history.unshift({ src, tgt });
+            if (history.length > 10) history.pop();
+            localStorage.setItem("translation_history", JSON.stringify(history));
+            loadHistory();
+        }
+
+        function loadHistory() {
+            const historyList = document.getElementById("historyList");
+            let history = JSON.parse(localStorage.getItem("translation_history")) || [];
+            
+            if (history.length === 0) {
+                historyList.innerHTML = `<div style="color: var(--subtext-color); font-size: 13px;">لا توجد ترجمات سابقة حتى الآن.</div>`;
+                return;
+            }
+
+            historyList.innerHTML = "";
+            history.forEach(item => {
+                const div = document.createElement("div");
+                div.className = "history-item";
+                div.innerHTML = `<span><b>من:</b> ${item.src}</span> <span><b>إلى:</b> ${item.tgt}</span>`;
+                historyList.appendChild(div);
+            });
+        }
+
+        function clearHistory() {
+            localStorage.removeItem("translation_history");
+            loadHistory();
+        }
+
+        function copyResult() {
+            const outputBox = document.getElementById("targetText");
+            if (outputBox.value === "") return;
+            navigator.clipboard.writeText(outputBox.value);
+            alert("تم نسخ الترجمة بنجاح!");
+        }
+    </script>
+
+</body>
+</html>
